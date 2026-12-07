@@ -1,0 +1,24 @@
+{
+  "name": "hecang-ims",
+  "private": true,
+  "version": "1.0.0",
+  "description": "禾仓 · 进销存 — 青禾商行演示系统",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "accept": "node scripts/accept.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

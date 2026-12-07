@@ -1,0 +1,22 @@
+# 本机 PostgreSQL。账号和库名是本地演示用的固定值，不是生产密钥。
+# 应用通过环境变量 DATABASE_URL 连接，见 .env.example。
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hecang
+      POSTGRES_PASSWORD: hecang
+      POSTGRES_DB: hecang
+    ports:
+      - "5432:5432"
+    volumes:
+      - hecang_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hecang -d hecang"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  hecang_pg:

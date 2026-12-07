@@ -1,0 +1,24 @@
+# 蓝图只供之后手动部署到 Render 一类长驻平台时参考。
+# 本仓库不会据此创建或发布任何云资源。
+services:
+  - type: web
+    name: hecang-ims
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hecang-pg
+          property: connectionString
+
+databases:
+  - name: hecang-pg
+    plan: free
+    databaseName: hecang
+    user: hecang
